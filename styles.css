@@ -1,0 +1,752 @@
+:root {
+  --bg-top: #dce3ec;
+  --bg-mid: #e8ecf3;
+  --bg-bottom: #f1f3f7;
+  --ink: #1b2029;
+  --ink-muted: #5a6474;
+  --ink-soft: #7f8998;
+  --accent: #f25c05;
+  --accent-warm: #ff8538;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-strong: rgba(255, 255, 255, 0.92);
+  --line: rgba(27, 32, 41, 0.1);
+  --line-strong: rgba(27, 32, 41, 0.22);
+
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+  --radius-sheet: 32px;
+  --radius-pill: 999px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-mid);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  overflow: hidden;
+  user-select: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Soft Atmospheric Studio Stage (matched to the cool 3D renders)
+   ========================================================================== */
+
+.app {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 64% 58% at 50% 42%, rgba(255, 255, 255, 0.78) 0%, rgba(226, 232, 241, 0.32) 55%, transparent 100%),
+    radial-gradient(ellipse 52% 40% at 18% 18%, rgba(255, 165, 108, 0.16) 0%, transparent 72%),
+    radial-gradient(ellipse 54% 44% at 86% 80%, rgba(169, 189, 219, 0.28) 0%, transparent 74%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+}
+
+/* Soft rounded studio background rings echoing floating orbits */
+.bg-cloud {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(48px);
+}
+
+.bg-cloud-a {
+  width: 440px;
+  height: 440px;
+  left: -120px;
+  bottom: -140px;
+  background: rgba(255, 146, 84, 0.2);
+}
+
+.bg-cloud-b {
+  width: 480px;
+  height: 480px;
+  right: -130px;
+  top: -120px;
+  background: rgba(154, 178, 216, 0.26);
+}
+
+.bg-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(76vw, 1080px);
+  height: min(72vh, 620px);
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.58);
+  box-shadow: inset 0 0 0 1px rgba(27, 32, 41, 0.03);
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.45s var(--ease-out), transform 0.65s var(--ease-out);
+}
+
+.app.has-open-case .bg-orbit {
+  opacity: 0.35;
+  transform: translate(-64%, -50%) scale(0.9);
+}
+
+/* Signature rounded orange studio capsule behind Vlada (echoing her reference!) */
+.hero-capsule {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  transform: translate(-50%, -50%);
+  width: min(310px, 23vw);
+  height: min(500px, 58vh);
+  border-radius: 999px;
+  background: linear-gradient(165deg, #ff8f45 0%, #f25c05 62%, #d94a00 100%);
+  box-shadow:
+    0 34px 70px rgba(242, 92, 5, 0.24),
+    inset 0 2px 18px rgba(255, 224, 198, 0.42);
+  pointer-events: none;
+  z-index: 4;
+  transition: transform 0.68s var(--ease-out), opacity 0.45s var(--ease-out);
+}
+
+.app.has-open-case .hero-capsule {
+  transform: translate(-152%, -50%) scale(0.92);
+}
+
+/* Subtle giant background title blended gently into the cool air */
+.bg-word {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(120px, 16vw, 240px);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  color: rgba(255, 255, 255, 0.42);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.4s var(--ease-out), transform 0.65s var(--ease-out);
+}
+
+.app.has-open-case .bg-word {
+  opacity: 0.22;
+  transform: translate(-68%, -50%);
+}
+
+/* ==========================================================================
+   Soft Rounded Top Bar
+   ========================================================================== */
+
+.topbar {
+  position: fixed;
+  top: 20px;
+  left: 28px;
+  right: 28px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.topbar > * {
+  pointer-events: auto;
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 28px rgba(34, 46, 66, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+.brand-name {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.brand-sub {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.topbar-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 28px rgba(34, 46, 66, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+.progress-pill {
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.round-btn {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.65);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: background 0.18s var(--ease-out), border-color 0.18s var(--ease-out), transform 0.16s var(--ease-spring);
+}
+
+.round-btn:hover {
+  background: #ffffff;
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
+}
+
+.round-btn:active {
+  transform: scale(0.96);
+}
+
+/* ==========================================================================
+   Stage & Vlada Character
+   ========================================================================== */
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
+
+.hero {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -48%);
+  width: min(440px, 34vw);
+  max-height: 76vh;
+  aspect-ratio: 1500 / 2000;
+  z-index: 14;
+  pointer-events: none;
+  transition: transform 0.68s var(--ease-out);
+}
+
+.app.has-open-case .hero {
+  transform: translate(-116%, -48%) scale(0.95);
+}
+
+/* Grounded soft matte-white 3D studio podium beneath Vlada's Bambi slippers */
+.hero-podium {
+  position: absolute;
+  left: 14%;
+  right: 12%;
+  bottom: -0.6%;
+  height: 11.5%;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.podium-top {
+  position: absolute;
+  inset: 0 0 28% 0;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff 0%, #eef2f7 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.9), inset 0 -4px 10px rgba(128, 142, 166, 0.14);
+  z-index: 2;
+}
+
+.podium-side {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 34%;
+  bottom: 0;
+  border-radius: 0 0 50% 50% / 0 0 88% 88%;
+  background: linear-gradient(90deg, #cfd7e3 0%, #eef2f7 48%, #c7d0de 100%);
+  box-shadow: 0 24px 40px rgba(34, 46, 66, 0.2), 0 8px 14px rgba(34, 46, 66, 0.12);
+  z-index: 1;
+}
+
+.hero-shadow {
+  position: absolute;
+  left: 25%;
+  right: 21%;
+  bottom: 4.8%;
+  height: 4.6%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(31, 41, 58, 0.34) 0%, rgba(31, 41, 58, 0.12) 56%, transparent 78%);
+  filter: blur(5px);
+  z-index: -1;
+}
+
+.hero-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 94%;
+  filter: drop-shadow(0 22px 30px rgba(34, 46, 66, 0.16));
+  animation: hero-breathe 5.8s ease-in-out infinite;
+}
+
+.app.has-open-case .hero-img {
+  animation-play-state: paused;
+}
+
+@keyframes hero-breathe {
+  0%, 100% {
+    transform: translateY(0) rotate(-0.8deg) scaleY(1);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1deg) scaleY(1.012);
+  }
+}
+
+/* Soft rounded palm reticle (appears when dragging) */
+.palm-zone {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.palm-ring {
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  border: 2px dashed rgba(242, 92, 5, 0.55);
+  background: rgba(255, 255, 255, 0.22);
+  opacity: 0;
+  transform: scale(0.84);
+  transition: opacity 0.2s var(--ease-out), transform 0.28s var(--ease-spring), border-color 0.2s var(--ease-out), background 0.2s var(--ease-out);
+}
+
+.app.is-dragging .palm-ring {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.app.is-palm-hot .palm-ring {
+  border-style: solid;
+  border-color: var(--accent);
+  background: rgba(255, 138, 66, 0.24);
+  transform: scale(1.18);
+  box-shadow: 0 0 0 10px rgba(242, 92, 5, 0.12);
+}
+
+.palm-label {
+  position: absolute;
+  top: -22px;
+  white-space: nowrap;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.18s var(--ease-out), transform 0.22s var(--ease-out), background 0.18s var(--ease-out);
+}
+
+.app.is-dragging .palm-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.app.is-palm-hot .palm-label {
+  background: var(--accent);
+}
+
+/* ==========================================================================
+   Floating & Tilting 3D Objects
+   ========================================================================== */
+
+.object-node {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 18;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transform: translate(calc(-50% + var(--px, 0px)), calc(-50% + var(--py, 0px)));
+  touch-action: none;
+  cursor: grab;
+  transition: opacity 0.35s var(--ease-out);
+}
+
+.object-node.is-floating .object-visual {
+  animation: float-tilt var(--dur, 5.8s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes float-tilt {
+  0%, 100% {
+    transform: translateY(0) rotate(calc(var(--rot, 0deg) - var(--sway, 4deg)));
+  }
+  50% {
+    transform: translateY(calc(var(--float-y, 10px) * -1)) rotate(calc(var(--rot, 0deg) + var(--sway, 4deg)));
+  }
+}
+
+.object-visual {
+  width: var(--size, 128px);
+  height: var(--size, 128px);
+  display: grid;
+  place-items: center;
+  transform: rotate(var(--rot, 0deg));
+  transition: transform 0.32s var(--ease-spring);
+  will-change: transform;
+}
+
+.object-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 24px rgba(34, 46, 66, 0.18));
+}
+
+/* Soft rounded frosted label chip */
+.object-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 18px rgba(34, 46, 66, 0.08);
+  backdrop-filter: blur(10px);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: background 0.2s var(--ease-out), transform 0.2s var(--ease-spring), box-shadow 0.2s var(--ease-out);
+}
+
+.object-idx {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.object-node.is-seen .object-idx {
+  color: var(--accent);
+}
+
+.object-node:hover .object-visual,
+.object-node:focus-visible .object-visual {
+  animation-play-state: paused;
+  transform: translateY(-10px) scale(1.1) rotate(0deg);
+}
+
+.object-node:hover .object-label,
+.object-node:focus-visible .object-label {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(34, 46, 66, 0.12);
+}
+
+.object-node.is-dragging {
+  z-index: 60;
+  cursor: grabbing;
+}
+
+.object-node.is-dragging .object-visual {
+  animation: none;
+  transform: scale(0.92) rotate(-5deg);
+}
+
+.object-node.is-dragging .object-label {
+  opacity: 0;
+}
+
+.object-node.is-returning {
+  transition: transform 0.56s var(--ease-spring), left 0.56s var(--ease-spring), top 0.56s var(--ease-spring);
+}
+
+.app.has-open-case .object-node:not(.is-held) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.object-node.is-held {
+  z-index: 25;
+  pointer-events: none;
+  transition: left 0.52s var(--ease-out), top 0.52s var(--ease-out), transform 0.52s var(--ease-out);
+}
+
+.object-node.is-held .object-visual {
+  animation: none;
+  transform: scale(0.62) rotate(4deg);
+}
+
+.object-node.is-held .object-label {
+  opacity: 0;
+}
+
+/* ==========================================================================
+   Soft Hover Question Bubble
+   ========================================================================== */
+
+.hover-tip {
+  position: fixed;
+  z-index: 50;
+  width: min(310px, calc(100vw - 32px));
+  padding: 14px 18px;
+  border-radius: 22px;
+  background: var(--surface-strong);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18px 40px rgba(34, 46, 66, 0.14);
+  backdrop-filter: blur(18px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.16s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+.hover-tip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hover-tip-meta {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.hover-tip-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.42;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Soft Rounded Reveal Sheet (sits cleanly beside Vlada)
+   ========================================================================== */
+
+.sheet {
+  position: absolute;
+  right: max(36px, 5vw);
+  top: 52%;
+  width: min(580px, 51vw);
+  max-height: calc(100dvh - 140px);
+  overflow-y: auto;
+  z-index: 32;
+  padding: 34px 38px;
+  border-radius: var(--radius-sheet);
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 28px 70px rgba(34, 46, 66, 0.14);
+  backdrop-filter: blur(22px);
+  transform: translate(32px, -50%) scale(0.97);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.52s var(--ease-out), opacity 0.36s var(--ease-out);
+}
+
+.app.has-open-case .sheet {
+  transform: translate(0, -50%) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.sheet-meta {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.sheet-title {
+  margin: 0 0 10px;
+  font-size: clamp(28px, 2.8vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.sheet-question {
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.44;
+  color: var(--ink-muted);
+}
+
+.sheet-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.sheet-block {
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: rgba(235, 240, 247, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.sheet-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.sheet-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+.sheet-status {
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.42;
+  color: var(--ink-muted);
+  margin-bottom: 24px;
+}
+
+.sheet-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.primary-pill-btn {
+  padding: 11px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background 0.18s var(--ease-out), transform 0.16s var(--ease-spring);
+}
+
+.primary-pill-btn:hover {
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
+.primary-pill-btn:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================================
+   Soft Bottom Hint Pill
+   ========================================================================== */
+
+.bottombar {
+  position: fixed;
+  left: 28px;
+  right: 28px;
+  bottom: 22px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.hint-pill {
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 10px 26px rgba(34, 46, 66, 0.08);
+  backdrop-filter: blur(12px);
+  font-size: 13px;
+  color: var(--ink-muted);
+  transition: color 0.2s var(--ease-out), background 0.2s var(--ease-out);
+}
+
+.hint-pill.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.hint-meta {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.app.has-open-case .bottombar {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
