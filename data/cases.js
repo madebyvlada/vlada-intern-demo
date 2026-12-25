@@ -17,7 +17,7 @@ window.DEMO_DATA_V4 = {
       id: "plan-fact",
       order: "01",
       shortLabel: "План и факт",
-      category: "MyDodo · Основной кейс",
+      category: "MyDodo",
       title: "План и факт времени",
       image: "./assets/obj-clock.png",
       imageAlt: "Будильник с оранжевыми стрелками",
