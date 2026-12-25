@@ -44,7 +44,7 @@
     node.style.setProperty("--sway", `${item.slot.sway}deg`);
     node.style.setProperty("--dur", `${item.slot.duration}s`);
     node.style.setProperty("--delay", `${item.slot.delay}s`);
-    node.setAttribute("aria-label", `${item.order}. ${item.shortLabel}. ${item.question}`);
+    node.setAttribute("aria-label", `${item.order}. ${item.shortLabel}. ${item.hover || item.question}`);
 
     node.innerHTML = `
       <span class="object-visual">
@@ -179,7 +179,7 @@
     $("#hover-tip-meta").textContent = item.category
       ? `${item.order} · ${item.category}`
       : item.order;
-    $("#hover-tip-text").textContent = item.question;
+    $("#hover-tip-text").textContent = item.hover || item.question;
     hoverTip.classList.add("is-visible");
     hoverTip.setAttribute("aria-hidden", "false");
 

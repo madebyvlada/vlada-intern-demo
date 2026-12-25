@@ -22,6 +22,7 @@ window.DEMO_DATA_V4 = {
       image: "./assets/obj-clock.png",
       imageAlt: "Будильник с оранжевыми стрелками",
       slot: { x: 15, y: 26, size: 170, rot: -10, floatY: 11, sway: 5, duration: 5.4, delay: 0.0, depth: 1.15 },
+      hover: "После открытия смены фактическое время перетирало плановое из графика.",
       question: "В деталях дня факт, график и пожелание больше не перетирают друг друга.",
       planFactDemo: {
         date: "10 ноября, пн",
@@ -44,6 +45,7 @@ window.DEMO_DATA_V4 = {
       image: "./assets/obj-bell.png",
       imageAlt: "Металлический кухонный звонок с оранжевой кнопкой",
       slot: { x: 26, y: 54, size: 154, rot: 7, floatY: 9, sway: 4, duration: 6.1, delay: 0.7, depth: 0.85 },
+      hover: "Нужно было добавить ранние и ночные смены, не раздувая обычный день.",
       question: "Обычный день остаётся компактным, а редкие часы добавляются только там, где назначают смену.",
       scheduleDemo: {
         note: "Потяни за левый край влево (раньше 08:00) или за правый вправо (после 22:00), чтобы увидеть, как шкала сама расширяется.",
@@ -61,6 +63,7 @@ window.DEMO_DATA_V4 = {
       image: "./assets/obj-key.png",
       imageAlt: "Ключ с оранжевой биркой",
       slot: { x: 14, y: 78, size: 160, rot: -12, floatY: 12, sway: 6, duration: 5.8, delay: 1.4, depth: 1.25 },
+      hover: "Пришли с вопросом: нужно ли запускать самостоятельное открытие смены?",
       question: "",
       researchSplit: {
         illustration: "./assets/illus-self-open.jpg",
@@ -86,6 +89,7 @@ window.DEMO_DATA_V4 = {
       image: "./assets/obj-calendar.png",
       imageAlt: "Настольный перекидной календарь",
       slot: { x: 75, y: 25, size: 160, rot: 9, floatY: 10, sway: 4.5, duration: 6.3, delay: 0.4, depth: 1.0 },
+      hover: "Как управляющие назначают повторяющиеся смены и правят исключения?",
       question: "",
       researchRepeat: {
         illustration: "./assets/illus-repeats.jpg",
@@ -110,6 +114,7 @@ window.DEMO_DATA_V4 = {
       image: "./assets/obj-scanner.png",
       imageAlt: "Ручной сканер с оранжевым курком",
       slot: { x: 87, y: 49, size: 164, rot: -8, floatY: 10, sway: 5.5, duration: 5.6, delay: 1.1, depth: 1.2 },
+      hover: "Нужно было перенести экран сборки заказа и QR-сканер на новые компоненты.",
       question: "Три состояния сканера при сборке заказа. Переключи сценарий и посмотри, как отвечает экран.",
       qrDemo: {
         orderId: "246–2",
@@ -145,6 +150,7 @@ window.DEMO_DATA_V4 = {
       image: "./assets/obj-espresso.png",
       imageAlt: "Стеклянный стаканчик эспрессо",
       slot: { x: 72, y: 71, size: 144, rot: 6, floatY: 8, sway: 4, duration: 6.0, delay: 1.9, depth: 0.9 },
+      hover: "Списание кофейного шота на планшете требовало лишних нажатий и подтверждения.",
       question: "Списание в один тап без подтверждения, с таймером и отменой. Попробуй понажимать.",
       shotsDemo: {
         items: [
@@ -166,6 +172,7 @@ window.DEMO_DATA_V4 = {
       image: "./assets/obj-pencil.png",
       imageAlt: "Короткий оранжевый карандаш",
       slot: { x: 33, y: 80, size: 148, rot: -14, floatY: 13, sway: 7, duration: 5.2, delay: 2.3, depth: 1.3 },
+      hover: "Нужно было придумать свежий визуальный стиль для стикеров и иллюстраций.",
       question:
         "Задача ещё в работе, это первые концепции, которые дальше будем доводить и раскладывать на разные уровни.",
       stickers: [
@@ -187,6 +194,7 @@ window.DEMO_DATA_V4 = {
       image: "./assets/obj-suitcase.png",
       imageAlt: "Чемодан с оранжевой багажной биркой",
       slot: { x: 86, y: 79, size: 174, rot: 7, floatY: 10, sway: 4.5, duration: 6.5, delay: 1.6, depth: 1.05 },
+      hover: "Как мы съездили с командой поработать и отдохнуть в Турции.",
       question:
         "Работали с видом на закаты, готовили вместе завтраки, играли в бильярд, удочерили кошку и ели мармеладки.",
       gallery: [
